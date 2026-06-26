@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Visor 360</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <div id="viewer"></div>
+    <div id="hotspots"></div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="closeModal">✕</button>
+
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+
+        <img id="modalImage" />
+        <video id="modalVideo" controls></video>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>

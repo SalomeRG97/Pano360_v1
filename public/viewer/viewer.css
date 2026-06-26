@@ -1,0 +1,105 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#viewer {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CSS para hotspot */
+
+.hotspot {
+  width: 30px;
+  height: 30px;
+  background: #1e90ff;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 0 0 rgba(30, 144, 255, 0.7);
+  animation: pulse 2s infinite;
+}
+
+.hotspot::after {
+  content: "i";
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hotspot-image::after {
+  content: "🖼";
+}
+.hotspot-video::after {
+  content: "▶";
+}
+.hotspot-info::after {
+  content: "i";
+}
+
+.hotspot:hover {
+  background: #ff9800;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 144, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(30, 144, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 144, 255, 0);
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  max-width: 420px;
+  width: 90%;
+  padding: 20px;
+  border-radius: 12px;
+  position: relative;
+}
+
+.modal-content img,
+.modal-content video {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+#closeModal {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
